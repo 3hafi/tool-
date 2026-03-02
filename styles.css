@@ -1,0 +1,112 @@
+:root {
+  --bg: #0e1117;
+  --card: #161b22;
+  --text: #e6edf3;
+  --muted: #9da7b3;
+  --accent: #58a6ff;
+  --border: #30363d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  color: var(--text);
+  background: radial-gradient(circle at top, #111827, #0b0f14 40%);
+}
+
+.topbar {
+  padding: 1.25rem 1rem;
+  border-bottom: 1px solid var(--border);
+  background: #0d1117;
+}
+
+.topbar h1 { margin: 0; }
+.topbar p { margin: 0.25rem 0 0; color: var(--muted); }
+
+.layout {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 1rem;
+  padding: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.map-card { grid-column: 1 / -1; }
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.controls, .filters {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filters {
+  margin-top: 0.75rem;
+}
+
+label { color: var(--muted); font-size: 0.9rem; }
+
+input, button {
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: #0d1117;
+  color: var(--text);
+  padding: 0.55rem 0.7rem;
+}
+
+button {
+  cursor: pointer;
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #041223;
+  font-weight: 600;
+}
+
+#map {
+  margin-top: 0.75rem;
+  height: 460px;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.legend { margin-top: 0.65rem; display: flex; flex-wrap: wrap; gap: 0.8rem; font-size: 0.9rem; color: var(--muted); }
+.dot { width: 10px; height: 10px; display: inline-block; border-radius: 50%; margin-right: 6px; }
+.dot-red { background: #ff4d4d; }
+.dot-orange { background: #ffa500; }
+
+.camera-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0.8rem;
+}
+
+.camera iframe {
+  width: 100%;
+  aspect-ratio: 16/9;
+  border: 0;
+  border-radius: 8px;
+}
+
+.camera h3 { font-size: 1rem; margin-bottom: 0.4rem; }
+
+.list { margin: 0; padding-left: 1rem; }
+.list li { margin: 0.45rem 0; }
+.list a { color: #8dc6ff; }
+.muted { color: var(--muted); }
+.disclaimer p { color: #c9d1d9; }
